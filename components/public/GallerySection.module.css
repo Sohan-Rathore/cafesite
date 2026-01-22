@@ -1,0 +1,187 @@
+.section {
+    padding: 100px 0;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f1e8 100%);
+    overflow: hidden;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #c89f77, #a77d54);
+    color: white;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.title {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #5d4037, #c89f77);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+}
+
+.subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+}
+
+/* Gallery wrapper with manual scroll */
+.galleryWrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    cursor: grab;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c89f77 transparent;
+}
+
+.galleryWrapper:active {
+    cursor: grabbing;
+}
+
+/* Custom scrollbar styling */
+.galleryWrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.galleryWrapper::-webkit-scrollbar-track {
+    background: rgba(200, 159, 119, 0.1);
+    border-radius: 10px;
+}
+
+.galleryWrapper::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #c89f77, #a77d54);
+    border-radius: 10px;
+}
+
+.galleryWrapper::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #a77d54, #8b6f47);
+}
+
+.scrollContainer {
+    width: 100%;
+    padding: var(--spacing-lg) 0;
+}
+
+.gallery {
+    display: flex;
+    gap: 30px;
+    padding: 0 var(--spacing-lg);
+    /* Infinite scroll animation - 15 seconds */
+    animation: infiniteScroll 15s linear infinite;
+}
+
+/* Pause animation on hover for better UX */
+.galleryWrapper:hover .gallery {
+    animation-play-state: paused;
+}
+
+/* Keyframe for infinite horizontal scroll */
+@keyframes infiniteScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        /* Move by exactly one third (since we tripled the images) */
+        transform: translateX(calc(-33.333%));
+    }
+}
+
+.galleryItem {
+    flex-shrink: 0;
+    width: 350px;
+    height: 500px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 60px rgba(200, 159, 119, 0.3);
+}
+
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.image {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .image {
+    transform: scale(1.1);
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+    padding: 30px 20px 20px;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.card:hover .overlay {
+    transform: translateY(0);
+}
+
+.cardTitle {
+    font-size: 1.5rem;
+    color: white;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .header {
+        margin-bottom: 40px;
+    }
+
+    .galleryItem {
+        width: 280px;
+        height: 400px;
+    }
+
+    .cardTitle {
+        font-size: 1.25rem;
+    }
+
+    /* Same speed on mobile - 15 seconds */
+    .gallery {
+        animation-duration: 15s;
+    }
+}

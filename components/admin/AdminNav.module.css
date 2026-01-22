@@ -1,0 +1,81 @@
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-caramel);
+}
+
+.navLinks {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.navLinks a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius-md);
+    transition: all var(--transition-base);
+    font-weight: 500;
+}
+
+.navLinks a:hover {
+    color: var(--text-primary);
+    background: var(--glass-bg);
+}
+
+.navLinks a.active {
+    color: var(--text-primary);
+    background: linear-gradient(135deg, var(--accent-caramel), var(--accent-dark-caramel));
+}
+
+.logoutBtn {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--error);
+    background: transparent;
+    color: var(--error);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+}
+
+.logoutBtn:hover {
+    background: var(--error);
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .navLinks {
+        gap: 0.5rem;
+    }
+
+    .navLinks a,
+    .logoutBtn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+}
